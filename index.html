@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SMART NURSE LINK - CDSS</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .card { padding: 15px; margin: 10px 0; border-radius: 10px; background: #f5f5f5; }
+    .result { font-weight: bold; padding: 10px; border-radius: 8px; }
+    .low { background: #c8f7c5; }
+    .medium { background: #fff3b0; }
+    .high { background: #ffb3b3; }
+  </style>
+</head>
+
+<body>
+
+<h2>SMART NURSE LINK - CDSS</h2>
+
+<div class="card">
+<h3>Morse Fall Scale</h3>
+
+<label>Riwayat Jatuh:</label>
+<select id="morse1">
+  <option value="0">Tidak</option>
+  <option value="25">Ya</option>
+</select><br><br>
+
+<label>Alat bantu:</label>
+<select id="morse2">
+  <option value="0">Tidak</option>
+  <option value="15">Ya</option>
+</select><br><br>
+
+<button onclick="hitungMorse()">Hitung</button>
+
+<p id="hasilMorse"></p>
+<p id="rekomMorse"></p>
+</div>
+
+<div class="card">
+<h3>Braden Scale</h3>
+
+<label>Mobilitas:</label>
+<select id="braden1">
+  <option value="4">Baik</option>
+  <option value="3">Sedikit terbatas</option>
+  <option value="2">Sangat terbatas</option>
+  <option value="1">Tidak mampu</option>
+</select><br><br>
+
+<label>Nutrisi:</label>
+<select id="braden2">
+  <option value="4">Baik</option>
+  <option value="3">Cukup</option>
+  <option value="2">Kurang</option>
+  <option value="1">Sangat kurang</option>
+</select><br><br>
+
+<button onclick="hitungBraden()">Hitung</button>
+
+<p id="hasilBraden"></p>
+<p id="rekomBraden"></p>
+</div>
+
+<script>
+function hitungMorse() {
+  let score = parseInt(morse1.value) + parseInt(morse2.value);
+  let hasil = "";
+  let rekom = "";
+
+  if (score < 25) {
+    hasil = "Risiko Rendah";
+    rekom = "Observasi rutin";
+  } else if (score < 45) {
+    hasil = "Risiko Sedang";
+    rekom = "Edukasi pasien & pengawasan";
+  } else {
+    hasil = "Risiko Tinggi";
+    rekom = "Aktifkan protokol pencegahan jatuh";
+  }
+
+  document.getElementById("hasilMorse").innerHTML = "Skor: " + score + " (" + hasil + ")";
+  document.getElementById("rekomMorse").innerHTML = "Rekomendasi: " + rekom;
+}
+
+function hitungBraden() {
+  let score = parseInt(braden1.value) + parseInt(braden2.value);
+  let hasil = "";
+  let rekom = "";
+
+  if (score >= 18) {
+    hasil = "Risiko Rendah";
+    rekom = "Perawatan standar";
+  } else if (score >= 13) {
+    hasil = "Risiko Sedang";
+    rekom = "Monitor kulit & edukasi";
+  } else {
+    hasil = "Risiko Tinggi";
+    rekom = "Reposisi tiap 2 jam + pencegahan dekubitus";
+  }
+
+  document.getElementById("hasilBraden").innerHTML = "Skor: " + score + " (" + hasil + ")";
+  document.getElementById("rekomBraden").innerHTML = "Rekomendasi: " + rekom;
+}
+</script>
+
+</body>
+</html>
